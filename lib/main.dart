@@ -1,14 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'features/skincare/presentation/pages/home_page.dart';
 
-import 'core/network/injection.dart';
-import 'features/home/presentation/bloc/movie_bloc.dart';
-import 'features/home/presentation/pages/dashboard.dart';
-
-void main() async{
-  final dotenv = DotEnv();
-  await dotenv.load(fileName: ".env");
+void main() {
   runApp(const MyApp());
 }
 
@@ -18,18 +11,17 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'SkinCare AI',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        useMaterial3: true,
+        appBarTheme: const AppBarTheme(
+          centerTitle: true,
+          elevation: 0,
+        ),
       ),
-      home: MultiBlocProvider(
-        providers: [
-          BlocProvider<MovieBloc>(
-            create: (BuildContext context) => sl<MovieBloc>(), // from get_it
-          ),
-        ],
-        child: Dashboard(), // can also navigate to Dashboard where MovieBloc is available
-      ),
+      home: const HomePage(),
     );
   }
 }
